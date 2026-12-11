@@ -9,3 +9,9 @@ import Base from "../layouts/Base.astro";
     <a href="/" class="underline underline-offset-4">Voir toutes les séries →</a>
   </main>
 </Base>
+
+<script>
+  // Anciennes adresses avec majuscules (ex. /Jordanie) : redirection vers la version en minuscules.
+  const lower = location.pathname.toLowerCase();
+  if (lower !== location.pathname) location.replace(lower + location.search + location.hash);
+</script>

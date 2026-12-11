@@ -86,224 +86,157 @@
     {
       "source": "/Everest",
       "destination": "/camp-de-base-everest",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/Transat",
       "destination": "/transatlantique",
-      "permanent": true,
-      "caseSensitive": true
-    },
-    {
-      "source": "/New-Yorkais",
-      "destination": "/new-yorkais",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/RC",
       "destination": "/radio-canada-deserte",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/Coins%20de%20rue",
       "destination": "/coins-de-rue-buenos-aires",
-      "permanent": true,
-      "caseSensitive": true
-    },
-    {
-      "source": "/Jordanie",
-      "destination": "/jordanie",
-      "permanent": true,
-      "caseSensitive": true
-    },
-    {
-      "source": "/Syrie",
-      "destination": "/syrie",
-      "permanent": true,
-      "caseSensitive": true
-    },
-    {
-      "source": "/Jerusalem",
-      "destination": "/jerusalem",
-      "permanent": true,
-      "caseSensitive": true
-    },
-    {
-      "source": "/Liban",
-      "destination": "/liban",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/Inde%20du%20nord",
       "destination": "/inde-du-nord",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/Ouest%20americain",
       "destination": "/ouest-americain",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/printemps%20erable",
       "destination": "/printemps-erable",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/Montreal",
       "destination": "/montreal-cross-process",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/%C3%89changeur%20Turcot",
       "destination": "/echangeur-turcot",
-      "permanent": true,
-      "caseSensitive": true
-    },
-    {
-      "source": "/Cambodge",
-      "destination": "/cambodge",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/Big%20O",
       "destination": "/big-o-montreal",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/5pointz",
       "destination": "/five-pointz-new-york",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/everest-:n(\\d+)",
       "destination": "/camp-de-base-everest/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/transat-:n(\\d+)",
       "destination": "/transatlantique/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/newyorkais-:n(\\d+)",
       "destination": "/new-yorkais/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/rc-:n(\\d+)",
       "destination": "/radio-canada-deserte/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/coinsderue-:n(\\d+)",
       "destination": "/coins-de-rue-buenos-aires/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/jordanie-:n(\\d+)",
       "destination": "/jordanie/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/syrie-:n(\\d+)",
       "destination": "/syrie/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/jerusalem-:n(\\d+)",
       "destination": "/jerusalem/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/liban-:n(\\d+)",
       "destination": "/liban/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/indedunord-:n(\\d+)",
       "destination": "/inde-du-nord/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/ouestamericain-:n(\\d+)",
       "destination": "/ouest-americain/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/printempserable-:n(\\d+)",
       "destination": "/printemps-erable/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/montreal-:n(\\d+)",
       "destination": "/montreal-cross-process/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/changeurturcot-:n(\\d+)",
       "destination": "/echangeur-turcot/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/cambodge-:n(\\d+)",
       "destination": "/cambodge/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/bigo-:n(\\d+)",
       "destination": "/big-o-montreal/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/photo/5pointz-:n(\\d+)",
       "destination": "/five-pointz-new-york/:n",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/about",
       "destination": "/a-propos",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/blog",
       "destination": "/",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     },
     {
       "source": "/index",
       "destination": "/",
-      "permanent": true,
-      "caseSensitive": true
+      "permanent": true
     }
   ]
 }

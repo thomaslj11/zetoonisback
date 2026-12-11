@@ -73,17 +73,6 @@
   ],
   "redirects": [
     {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.zetoonisback.com"
-        }
-      ],
-      "destination": "https://zetoonisback.com/$1",
-      "permanent": true
-    },
-    {
       "source": "/Everest",
       "destination": "/camp-de-base-everest",
       "permanent": true

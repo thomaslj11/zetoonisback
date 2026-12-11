@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../site.config";
+---
+
+<Base title="Politique de confidentialité" description={`Données personnelles et mesure d'audience sur ${SITE.name} : aucun cookie, aucun traceur publicitaire.`} path="/confidentialite">
+  <main id="contenu" class="flex-grow px-mobile-margin md:px-desktop-margin pt-8 pb-24">
+    <article class="max-w-3xl space-y-8 leading-relaxed [&_h2]:text-2xl [&_h2]:font-normal [&_h2]:mb-3 [&_a]:underline [&_a]:underline-offset-4">
+      <h1 class="text-4xl md:text-5xl font-normal">Politique de confidentialité</h1>
+
+      <section>
+        <h2>En bref</h2>
+        <p>Ce site ne dépose <strong>aucun cookie</strong>, n'utilise aucun traceur publicitaire et ne collecte aucune donnée permettant de vous identifier.</p>
+      </section>
+
+      <section>
+        <h2>Mesure d'audience</h2>
+        <p>
+          Une mesure d'audience anonyme est réalisée avec Vercel Web Analytics (Vercel Inc.). Elle ne dépose aucun cookie
+          et ne conserve ni adresse IP ni identifiant persistant : les visites sont comptées de façon agrégée (pages vues,
+          pays, type d'appareil, site de provenance). Cette mesure, strictement limitée aux statistiques de fréquentation du
+          site, est dispensée de consentement selon les recommandations de la CNIL.
+        </p>
+      </section>
+
+      <section>
+        <h2>Journaux techniques</h2>
+        <p>
+          Comme tout hébergeur, Vercel enregistre des journaux techniques (adresse IP, date, page demandée) nécessaires à la
+          sécurité et au bon fonctionnement du service, conservés pour une durée limitée.
+        </p>
+      </section>
+
+      <section>
+        <h2>Polices et ressources externes</h2>
+        <p>Toutes les ressources (polices, images, scripts) sont servies depuis ce domaine : aucune requête n'est envoyée à des services tiers lors de votre visite.</p>
+      </section>
+
+      <section>
+        <h2>Vos droits</h2>
+        <p>
+          Conformément au RGPD, vous pouvez exercer vos droits d'accès, de rectification et d'effacement
+          {SITE.author.email ? <> en écrivant à <a href={`mailto:${SITE.author.email}`}>{SITE.author.email}</a></> : " en contactant l'éditeur du site"},
+          et introduire une réclamation auprès de la <a href="https://www.cnil.fr" rel="noopener">CNIL</a>.
+        </p>
+      </section>
+    </article>
+  </main>
+</Base>

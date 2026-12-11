@@ -1,8 +1,242 @@
 {
-  "rewrites": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+        },
+        {
+          "key": "Link",
+          "value": "</.well-known/tdmrep.json>; rel=\"tdm-policy\""
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(favicon.svg|favicon.ico|apple-touch-icon.png|icon-192.png|icon-512.png|site.webmanifest)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/tdmrep.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.zetoonisback.com"
+        }
+      ],
+      "destination": "https://zetoonisback.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/Everest",
+      "destination": "/camp-de-base-everest",
+      "permanent": true
+    },
+    {
+      "source": "/Transat",
+      "destination": "/transatlantique",
+      "permanent": true
+    },
+    {
+      "source": "/RC",
+      "destination": "/radio-canada-deserte",
+      "permanent": true
+    },
+    {
+      "source": "/Coins%20de%20rue",
+      "destination": "/coins-de-rue-buenos-aires",
+      "permanent": true
+    },
+    {
+      "source": "/Inde%20du%20nord",
+      "destination": "/inde-du-nord",
+      "permanent": true
+    },
+    {
+      "source": "/Ouest%20americain",
+      "destination": "/ouest-americain",
+      "permanent": true
+    },
+    {
+      "source": "/printemps%20erable",
+      "destination": "/printemps-erable",
+      "permanent": true
+    },
+    {
+      "source": "/Montreal",
+      "destination": "/montreal-cross-process",
+      "permanent": true
+    },
+    {
+      "source": "/%C3%89changeur%20Turcot",
+      "destination": "/echangeur-turcot",
+      "permanent": true
+    },
+    {
+      "source": "/Big%20O",
+      "destination": "/big-o-montreal",
+      "permanent": true
+    },
+    {
+      "source": "/5pointz",
+      "destination": "/five-pointz-new-york",
+      "permanent": true
+    },
+    {
+      "source": "/photo/everest-:n(\\d+)",
+      "destination": "/camp-de-base-everest/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/transat-:n(\\d+)",
+      "destination": "/transatlantique/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/newyorkais-:n(\\d+)",
+      "destination": "/new-yorkais/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/rc-:n(\\d+)",
+      "destination": "/radio-canada-deserte/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/coinsderue-:n(\\d+)",
+      "destination": "/coins-de-rue-buenos-aires/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/jordanie-:n(\\d+)",
+      "destination": "/jordanie/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/syrie-:n(\\d+)",
+      "destination": "/syrie/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/jerusalem-:n(\\d+)",
+      "destination": "/jerusalem/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/liban-:n(\\d+)",
+      "destination": "/liban/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/indedunord-:n(\\d+)",
+      "destination": "/inde-du-nord/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/ouestamericain-:n(\\d+)",
+      "destination": "/ouest-americain/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/printempserable-:n(\\d+)",
+      "destination": "/printemps-erable/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/montreal-:n(\\d+)",
+      "destination": "/montreal-cross-process/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/changeurturcot-:n(\\d+)",
+      "destination": "/echangeur-turcot/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/cambodge-:n(\\d+)",
+      "destination": "/cambodge/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/bigo-:n(\\d+)",
+      "destination": "/big-o-montreal/:n",
+      "permanent": true
+    },
+    {
+      "source": "/photo/5pointz-:n(\\d+)",
+      "destination": "/five-pointz-new-york/:n",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/a-propos",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

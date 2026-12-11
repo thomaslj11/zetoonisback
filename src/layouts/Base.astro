@@ -1,0 +1,87 @@
+---
+import { Font } from "astro:assets";
+import { SITE, absoluteUrl } from "../site.config";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Chemin de la page (sans domaine) — sert à la balise canonical. */
+  path: string;
+  /** URL absolue ou relative de l'image de partage (Open Graph). */
+  ogImage?: { src: string; width: number; height: number; alt: string };
+  ogType?: "website" | "article" | "profile";
+  /** Objets JSON-LD (schema.org) à insérer dans la page. */
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Page plein écran sans en-tête ni pied de page standard (visionneuse). */
+  bare?: boolean;
+  /** Pages précédente/suivante pour la navigation (et le préchargement). */
+  prefetch?: string[];
+}
+
+const { title, description, path, ogImage, ogType = "website", jsonLd = [], noindex = false, bare = false, prefetch = [] } = Astro.props;
+const fullTitle = path === "/" ? `${SITE.author.name} — Photographe | ${SITE.name}` : `${title} | ${SITE.name}`;
+const canonical = absoluteUrl(path);
+const og = ogImage ? { ...ogImage, src: absoluteUrl(ogImage.src) } : undefined;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="author" content={SITE.author.name} />
+    <meta name="theme-color" content="#fbf9f8" />
+    <meta name="color-scheme" content="light" />
+
+    <Font cssVariable="--font-inter" preload />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    {prefetch.map((href) => <link rel="prefetch" href={href} />)}
+
+    <!-- Réserve de droits pour la fouille de textes et de données (directive UE 2019/790, art. 4) -->
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content={absoluteUrl("/.well-known/tdmrep.json")} />
+
+    <!-- Open Graph / réseaux sociaux -->
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {og && (
+      <>
+        <meta property="og:image" content={og.src} />
+        <meta property="og:image:width" content={String(og.width)} />
+        <meta property="og:image:height" content={String(og.height)} />
+        <meta property="og:image:alt" content={og.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+
+    <!-- Mesure d'audience sans cookie (Vercel Web Analytics) : exemptée de consentement -->
+    <script is:inline defer src="/_vercel/insights/script.js"></script>
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-foreground focus:text-background focus:px-4 focus:py-2">
+      Aller au contenu
+    </a>
+    {!bare && <Header />}
+    <slot />
+    {!bare && <Footer />}
+  </body>
+</html>

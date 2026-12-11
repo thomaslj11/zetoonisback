@@ -1,0 +1,59 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { PROJECTS, widthsFor, type Project } from "../lib/portfolio";
+import { breadcrumb, gallery, shareImage } from "../lib/schema";
+
+export const getStaticPaths = (() =>
+  PROJECTS.map((project) => ({ params: { project: project.slug }, props: { project } }))) satisfies GetStaticPaths;
+
+const { project } = Astro.props as { project: Project };
+const og = await shareImage(project.photos[0].image, 1200);
+const paragraphs = project.description.split(/\n{2,}/).filter(Boolean);
+---
+
+<Base
+  title={project.title}
+  description={project.summary}
+  path={project.path}
+  ogImage={{ ...og, alt: project.photos[0].alt }}
+  ogType="article"
+  jsonLd={[await gallery(project), breadcrumb([{ name: "Projets", path: "/" }, { name: project.title, path: project.path }])]}
+>
+  <main id="contenu" class="flex-grow px-mobile-margin md:px-desktop-margin pt-4 pb-16">
+    <nav aria-label="Fil d'Ariane" class="text-[13px] uppercase tracking-[0.05em] text-muted mb-8">
+      <a href="/" class="hover:text-foreground">← Projets</a>
+    </nav>
+
+    <header class="max-w-3xl mb-12 md:mb-16">
+      <h1 class="text-4xl md:text-5xl font-normal mb-4 fade-in">{project.title}</h1>
+      <p class="text-[13px] uppercase tracking-[0.05em] text-muted mb-6">{project.facts.join(" · ")}</p>
+      {paragraphs.map((text) => <p class="text-lg leading-relaxed text-foreground/85 mb-4">{text}</p>)}
+    </header>
+
+    <h2 class="sr-only">Photographies de la série</h2>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {project.photos.map((photo, index) => (
+        <li>
+          <a href={photo.path} class="block group" aria-label={`Agrandir : ${photo.title}`}>
+            <div class="aspect-[3/2] overflow-hidden bg-surface-dim">
+              <Picture
+                src={photo.image}
+                alt={photo.alt}
+                formats={["webp"]}
+                widths={widthsFor(photo.image, [400, 640])}
+                sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                loading={index === 0 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : "auto"}
+                quality={75}
+                draggable="false"
+                class="w-full h-full object-cover transition-opacity duration-300 group-hover:opacity-90"
+              />
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>

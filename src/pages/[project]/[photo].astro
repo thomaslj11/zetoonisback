@@ -1,0 +1,110 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Picture } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { PROJECTS, widthsFor, type Photo, type Project } from "../../lib/portfolio";
+import { breadcrumb, imageObject, shareImage } from "../../lib/schema";
+import { SITE } from "../../site.config";
+
+export const getStaticPaths = (() =>
+  PROJECTS.flatMap((project) =>
+    project.photos.map((photo) => ({
+      params: { project: project.slug, photo: String(photo.index + 1) },
+      props: { project, photo },
+    })),
+  )) satisfies GetStaticPaths;
+
+const { project, photo } = Astro.props as { project: Project; photo: Photo };
+const prev = project.photos[photo.index - 1];
+const next = project.photos[photo.index + 1];
+const og = await shareImage(photo.image, 1200);
+const description = photo.story
+  ? photo.story.slice(0, 158)
+  : `${photo.title} — photographie de la série « ${project.title} »${project.place ? `, ${project.place}` : ""}${project.year ? `, ${project.year}` : ""}. ${SITE.author.name}.`;
+---
+
+<Base
+  title={photo.title}
+  description={description}
+  path={photo.path}
+  ogImage={{ ...og, alt: photo.alt }}
+  ogType="article"
+  bare
+  prefetch={[prev?.path, next?.path].filter(Boolean) as string[]}
+  jsonLd={[
+    { "@context": "https://schema.org", ...(await imageObject(project, photo)) },
+    breadcrumb([
+      { name: "Projets", path: "/" },
+      { name: project.title, path: project.path },
+      { name: photo.title, path: photo.path },
+    ]),
+  ]}
+>
+  <div class="min-h-dvh flex flex-col">
+    <header class="px-mobile-margin md:px-desktop-margin py-4 flex justify-between items-center gap-4">
+      <a href="/" class="text-xl md:text-2xl font-medium tracking-tight hover:opacity-70">{SITE.name}</a>
+      <a href={project.path} id="close" class="p-2 -mr-2 hover:bg-surface-dim/40 transition-colors" aria-label={`Fermer et revenir à la série « ${project.title} »`}>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+      </a>
+    </header>
+
+    <main id="contenu" class="flex-grow flex items-center justify-center relative px-mobile-margin md:px-desktop-margin">
+      {prev && (
+        <a href={prev.path} id="prev" rel="prev" aria-label="Photo précédente" class="absolute left-0 md:left-6 top-1/2 -translate-y-1/2 z-10 p-3 md:p-4 opacity-60 hover:opacity-100 focus-visible:opacity-100 transition-opacity">
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m15 18-6-6 6-6" /></svg>
+        </a>
+      )}
+
+      <figure class="w-full flex flex-col items-center py-4 px-8 md:px-20">
+        <Picture
+          src={photo.image}
+          alt={photo.alt}
+          formats={["webp"]}
+          widths={widthsFor(photo.image, [640, 828])}
+          sizes={`(min-width: 768px) min(85vh * ${(photo.image.width / photo.image.height).toFixed(3)}, 100vw - 10rem), calc(100vw - 4rem)`}
+          priority
+          quality={82}
+          draggable="false"
+          class="max-w-full h-auto max-h-[75vh] md:max-h-[85vh] w-auto object-contain shadow-2xl"
+        />
+      </figure>
+
+      {next && (
+        <a href={next.path} id="next" rel="next" aria-label="Photo suivante" class="absolute right-0 md:right-6 top-1/2 -translate-y-1/2 z-10 p-3 md:p-4 opacity-60 hover:opacity-100 focus-visible:opacity-100 transition-opacity">
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m9 18 6-6-6-6" /></svg>
+        </a>
+      )}
+    </main>
+
+    <footer class="px-mobile-margin md:px-desktop-margin py-10 border-t border-surface-dim/60">
+      <div class="flex flex-col md:flex-row justify-between md:items-end gap-6">
+        <div class="space-y-3 max-w-xl">
+          <p class="text-[13px] uppercase tracking-[0.05em] text-muted">
+            Série <a href={project.path} class="underline underline-offset-4 hover:text-foreground">{project.title}</a>
+          </p>
+          <h1 class="text-xl font-medium">{photo.title}</h1>
+          {project.facts.length > 1 && <p class="text-[13px] text-muted">{project.facts.slice(0, -1).join(" · ")}</p>}
+          {photo.story && <p class="text-foreground/80 leading-relaxed">{photo.story}</p>}
+        </div>
+        <p class="text-[13px] uppercase tracking-[0.05em] text-muted" aria-label={`Photo ${photo.index + 1} sur ${project.photos.length}`}>
+          {photo.number} / {String(project.photos.length).padStart(2, "0")}
+        </p>
+      </div>
+      <p class="mt-10 text-[13px] text-muted">© {SITE.copyrightYear} {SITE.name} — {SITE.author.name}. Tous droits réservés.</p>
+    </footer>
+  </div>
+</Base>
+
+<script>
+  // Navigation au clavier : ← → pour changer de photo, Échap pour fermer.
+  const go = (id: string) => {
+    const link = document.getElementById(id) as HTMLAnchorElement | null;
+    if (link) location.href = link.href;
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === "ArrowLeft") go("prev");
+    else if (e.key === "ArrowRight") go("next");
+    else if (e.key === "Escape") go("close");
+  });
+</script>

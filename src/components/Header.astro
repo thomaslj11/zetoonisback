@@ -1,0 +1,35 @@
+---
+import { SITE } from "../site.config";
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { name: "Projets", path: "/" },
+  { name: "À propos", path: "/a-propos" },
+];
+---
+
+<header class="sticky top-0 z-50 bg-background/90 backdrop-blur-sm px-mobile-margin md:px-desktop-margin py-6 md:py-8 flex justify-between items-center gap-6">
+  <a href="/" class="text-xl md:text-2xl font-medium tracking-tight hover:opacity-70 transition-opacity">
+    {SITE.name}
+  </a>
+  <nav aria-label="Navigation principale">
+    <ul class="flex gap-6 md:gap-8 items-center text-[15px] tracking-[0.02em]">
+      {links.map((link) => {
+        const active = current === link.path;
+        return (
+          <li>
+            <a
+              href={link.path}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "transition-opacity underline-offset-[6px] decoration-1",
+                active ? "font-medium underline" : "text-muted hover:text-foreground",
+              ]}
+            >
+              {link.name}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</header>

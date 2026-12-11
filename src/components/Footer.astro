@@ -1,0 +1,13 @@
+---
+import { SITE } from "../site.config";
+---
+
+<footer class="mt-auto w-full px-mobile-margin md:px-desktop-margin py-8 border-t border-surface-dim/60 flex flex-col md:flex-row justify-between gap-3 text-[13px] text-muted">
+  <p>© {SITE.copyrightYear} {SITE.name} — {SITE.author.name}. Tous droits réservés.</p>
+  <nav aria-label="Informations légales">
+    <ul class="flex gap-5">
+      <li><a href="/mentions-legales" class="hover:text-foreground">Mentions légales</a></li>
+      <li><a href="/confidentialite" class="hover:text-foreground">Confidentialité</a></li>
+    </ul>
+  </nav>
+</footer>

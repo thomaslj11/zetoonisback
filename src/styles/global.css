@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-background: #fbf9f8;
+  --color-foreground: #1b1c1c;
+  /* Gris lisible (contraste AA ≥ 4.5:1 sur le fond) */
+  --color-muted: #5f5a5b;
+  --color-surface-dim: #dcd9d9;
+
+  --spacing-desktop-margin: 64px;
+  --spacing-mobile-margin: 24px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 3px;
+  }
+}
+
+/* Apparition douce, en CSS pur : l'image reste visible même sans JavaScript
+   et ne retarde pas le LCP (opacité de départ non nulle). */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes fade-in {
+    from { opacity: 0.01; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @view-transition {
+    navigation: auto;
+  }
+}

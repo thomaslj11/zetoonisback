@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../site.config";
+
+if (!SITE.author.email) {
+  console.warn("[mentions-legales] Renseignez SITE.author.email dans src/site.config.ts (obligation LCEN).");
+}
+---
+
+<Base title="Mentions légales" description={`Mentions légales du site ${SITE.name} : éditeur, hébergeur et droits d'auteur.`} path="/mentions-legales">
+  <main id="contenu" class="flex-grow px-mobile-margin md:px-desktop-margin pt-8 pb-24">
+    <article class="max-w-3xl space-y-8 leading-relaxed [&_h2]:text-2xl [&_h2]:font-normal [&_h2]:mb-3 [&_a]:underline [&_a]:underline-offset-4">
+      <h1 class="text-4xl md:text-5xl font-normal">Mentions légales</h1>
+
+      <section>
+        <h2>Éditeur du site</h2>
+        <p>
+          Le site <strong>{new URL(SITE.url).hostname}</strong> est édité à titre personnel et non professionnel par {SITE.author.name}.
+          {SITE.author.email && <> Contact : <a href={`mailto:${SITE.author.email}`}>{SITE.author.email}</a>.</>}
+        </p>
+        <p>Directeur de la publication : {SITE.author.name}.</p>
+      </section>
+
+      <section>
+        <h2>Hébergement</h2>
+        <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — <a href="https://vercel.com" rel="noopener">vercel.com</a>.</p>
+      </section>
+
+      <section id="droits">
+        <h2>Propriété intellectuelle et droits d'auteur</h2>
+        <p>
+          L'ensemble des photographies et des textes présents sur ce site sont la propriété exclusive de {SITE.author.name},
+          protégés par le Code de la propriété intellectuelle. Toute reproduction, représentation, modification ou diffusion,
+          totale ou partielle, sans autorisation écrite préalable est interdite.
+        </p>
+        <p>
+          Pour toute demande d'utilisation ou de licence d'une photographie, merci de prendre contact
+          {SITE.author.email ? <> à l'adresse <a href={`mailto:${SITE.author.email}`}>{SITE.author.email}</a></> : " avec l'auteur"}.
+        </p>
+        <p>
+          <strong>Fouille de textes et de données :</strong> conformément à l'article L. 122-5-3 du Code de la propriété
+          intellectuelle et à l'article 4 de la directive (UE) 2019/790, l'auteur s'oppose à toute fouille de textes et de
+          données (« text and data mining ») des contenus de ce site, notamment pour l'entraînement de systèmes d'intelligence
+          artificielle. Cette réserve est exprimée de manière lisible par machine (fichier <a href="/robots.txt">robots.txt</a>,
+          protocole TDMRep). L'indexation par les moteurs de recherche, y compris les moteurs de recherche conversationnels qui
+          citent leurs sources, reste autorisée.
+        </p>
+      </section>
+
+      <section>
+        <h2>Données personnelles</h2>
+        <p>Voir la <a href="/confidentialite">politique de confidentialité</a>.</p>
+      </section>
+    </article>
+  </main>
+</Base>

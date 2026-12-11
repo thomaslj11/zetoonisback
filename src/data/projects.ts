@@ -252,7 +252,6 @@ export const projects: ProjectEntry[] = [
     place: "Syrie",
     countryCode: "SY",
     year: 2010,
-    medium: "numérique",
     cover: "syrie-cover.webp",
     photos: [
       { file: "09850002.jpg" },
@@ -283,7 +282,6 @@ export const projects: ProjectEntry[] = [
     description: "",
     place: "Jérusalem",
     year: 2010,
-    medium: "numérique",
     cover: "jerusalem-cover.webp",
     photos: [
       { file: "08130012.jpg" },
@@ -339,7 +337,6 @@ export const projects: ProjectEntry[] = [
     place: "Inde du Nord",
     countryCode: "IN",
     year: 2010,
-    medium: "numérique",
     cover: "inde-cover.webp",
     photos: [
       { file: "09880023.jpg" },

@@ -59,7 +59,7 @@ const description = photo.story
         <Picture
           src={photo.image}
           alt={photo.alt}
-          formats={["avif", "webp"]}
+          formats={["webp"]}
           widths={widthsFor(photo.image, [640, 828])}
           sizes={`(min-width: 768px) min(85vh * ${(photo.image.width / photo.image.height).toFixed(3)}, 100vw - 10rem), calc(100vw - 4rem)`}
           priority

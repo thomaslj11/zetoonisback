@@ -41,10 +41,10 @@ const paragraphs = project.description.split(/\n{2,}/).filter(Boolean);
               <Picture
                 src={photo.image}
                 alt={photo.alt}
-                formats={["avif", "webp"]}
+                formats={["webp"]}
                 widths={widthsFor(photo.image, [400, 640])}
                 sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                loading={index < 4 ? "eager" : "lazy"}
+                loading={index === 0 ? "eager" : "lazy"}
                 fetchpriority={index === 0 ? "high" : "auto"}
                 quality={75}
                 draggable="false"

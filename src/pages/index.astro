@@ -47,12 +47,11 @@ const itemList = {
               <Picture
                 src={project.coverImage}
                 alt={`Série « ${project.title} »`}
-                formats={["avif", "webp"]}
+                formats={["webp"]}
                 widths={widthsFor(project.coverImage, [320, 480])}
                 sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 loading={index < 3 ? "eager" : "lazy"}
                 fetchpriority={index === 0 ? "high" : "auto"}
-                decoding={index < 3 ? "sync" : "async"}
                 quality={78}
                 draggable="false"
                 class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"

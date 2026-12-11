@@ -10,14 +10,14 @@ export const SITE = {
   lang: "fr",
   author: {
     name: "Thomas Le Jouan",
-    jobTitle: "Photographe",
+    jobTitle: "Photo",
     /** Adresse de contact publique (affichée dans les mentions légales). */
-    email: "",
+    email: "thomaslejouan@gmail.com",
     /** Profils publics, ex. "https://www.instagram.com/…". */
     sameAs: [] as string[],
   },
   description:
-    "Portfolio de photographie de voyage et urbaine de Thomas Le Jouan : séries réalisées au Népal, en Inde, au Moyen-Orient, en Amérique du Nord et du Sud, en numérique et en argentique.",
+    "Portfolio de photographie de voyage et urbaine de Thomas Le Jouan en numérique et en argentique.",
   /** Licence des photos : tous droits réservés. */
   license: "https://zetoonisback.com/mentions-legales#droits",
   copyrightYear: 2026,

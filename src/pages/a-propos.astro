@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE, absoluteUrl } from "../site.config";
+import { person, breadcrumb, PERSON_ID } from "../lib/schema";
+import { PROJECTS } from "../lib/portfolio";
+
+const profilePage = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: absoluteUrl("/a-propos"),
+  name: `À propos de ${SITE.author.name}`,
+  inLanguage: SITE.lang,
+  mainEntity: { "@id": PERSON_ID },
+};
+---
+
+<Base
+  title="À propos"
+  description={`${SITE.author.name}, photographe : démarche, parcours et séries photographiques présentées sur ${SITE.name}.`}
+  path="/a-propos"
+  ogType="profile"
+  jsonLd={[person(), profilePage, breadcrumb([{ name: "Accueil", path: "/" }, { name: "À propos", path: "/a-propos" }])]}
+>
+  <main id="contenu" class="flex-grow px-mobile-margin md:px-desktop-margin pt-8 pb-24 flex flex-col items-center">
+    <h1 class="text-5xl md:text-7xl font-normal mb-12 md:mb-16 text-center fade-in">À propos</h1>
+
+    <div class="max-w-3xl space-y-10 text-lg leading-[1.8]">
+      <p>
+        La photographie, pour moi, n'est pas simplement l'acte de capturer une image, mais celui de sculpter la lumière pour révéler une vérité silencieuse. Mon travail explore l'intersection entre le minimalisme architectural et la vulnérabilité humaine, cherchant à isoler des moments de calme absolu au sein d'un monde en mouvement perpétuel. Chaque composition est une quête d'équilibre, où le vide est aussi significatif que le sujet.
+      </p>
+      <p>
+        Basé dans une approche de design suisse, je privilégie la clarté et l'intégrité structurelle. Mes séries photographiques sont conçues comme des expositions de galerie numérique : un espace blanc où l'œil peut respirer et où chaque détail porte une intention précise. Que ce soit à travers des paysages désertiques ou des portraits intimes, mon objectif reste le même : transformer le complexe en essentiel, et le fugace en éternel.
+      </p>
+
+      <section>
+        <h2 class="text-2xl font-normal mb-4">Séries</h2>
+        <ul class="columns-1 sm:columns-2 gap-8 text-base">
+          {PROJECTS.map((p) => (
+            <li class="mb-1"><a href={p.path} class="underline underline-offset-4 decoration-surface-dim hover:decoration-foreground">{p.title}</a>{p.year && <span class="text-muted"> — {p.year}</span>}</li>
+          ))}
+        </ul>
+      </section>
+
+      {SITE.author.sameAs.length > 0 && (
+        <section>
+          <h2 class="text-2xl font-normal mb-4">Ailleurs sur le web</h2>
+          <ul class="flex flex-wrap gap-6 text-base">
+            {SITE.author.sameAs.map((url) => <li><a href={url} rel="me noopener" class="underline underline-offset-4">{new URL(url).hostname.replace(/^www\./, "")}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </div>
+  </main>
+</Base>

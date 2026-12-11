@@ -1,0 +1,70 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { PROJECTS, widthsFor } from "../lib/portfolio";
+import { SITE } from "../site.config";
+import { person, website, shareImage } from "../lib/schema";
+import { absoluteUrl } from "../site.config";
+
+const og = await shareImage(PROJECTS[0].photos[0].image, 1200);
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Séries photographiques",
+  itemListElement: PROJECTS.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: p.title,
+    url: absoluteUrl(p.path),
+  })),
+};
+---
+
+<Base
+  title={`${SITE.author.name} — Photographe`}
+  description={SITE.description}
+  path="/"
+  ogImage={{ ...og, alt: PROJECTS[0].photos[0].alt }}
+  jsonLd={[website(), person(), itemList]}
+>
+  <main id="contenu" class="flex-grow px-mobile-margin md:px-desktop-margin pt-4 pb-16">
+    <header class="max-w-3xl mb-10 md:mb-14">
+      <h1 class="text-3xl md:text-5xl font-normal leading-tight mb-4">
+        {SITE.author.name}, photographe
+      </h1>
+      <p class="text-lg text-muted leading-relaxed">
+        Photographie de voyage et urbaine : {PROJECTS.length} séries réalisées entre le Népal, l'Inde, le Moyen-Orient,
+        l'Asie du Sud-Est et les Amériques, en numérique et en argentique.
+      </p>
+    </header>
+
+    <h2 class="sr-only">Séries</h2>
+    <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+      {PROJECTS.map((project, index) => (
+        <li>
+          <a href={project.path} class="group block">
+            <div class="aspect-[4/3] overflow-hidden bg-surface-dim">
+              <Picture
+                src={project.coverImage}
+                alt={`Série « ${project.title} »`}
+                formats={["avif", "webp"]}
+                widths={widthsFor(project.coverImage, [320, 480])}
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                loading={index < 3 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : "auto"}
+                decoding={index < 3 ? "sync" : "async"}
+                quality={78}
+                draggable="false"
+                class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              />
+            </div>
+            <h3 class="mt-3 text-[15px] font-medium tracking-wide uppercase group-hover:underline underline-offset-4">
+              {project.title}
+            </h3>
+            <p class="text-[13px] text-muted mt-1">{project.facts.join(" · ")}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>
